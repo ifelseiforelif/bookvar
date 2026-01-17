@@ -1,0 +1,206 @@
+/* =====================
+   GLOBAL RESET
+===================== */
+
+:global(*) {
+  box-sizing: border-box;
+}
+
+:global(body) {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: #f5f7fb;
+}
+
+/* =====================
+   HEADER + LOGO
+===================== */
+
+:global(header) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+
+  padding: 24px clamp(20px, 6vw, 80px);
+  background: linear-gradient(135deg, #79afd6, #96b2c7);
+  color: white;
+}
+
+:global(header p) {
+  margin: 0;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+/* LOGO */
+
+.logo {
+  width: clamp(120px, 18vw, 200px);
+  aspect-ratio: 3 / 1;
+
+  background: url("/logo.png") center / contain no-repeat;
+
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.logo:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* =====================
+   NAV MENU
+===================== */
+
+:global(nav) {
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+
+  background: #020617;
+  padding: 14px 0;
+}
+
+:global(nav a) {
+  color: #cbd5f5;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  padding: 4px 0;
+  transition: color 0.2s ease;
+}
+
+:global(nav a::after) {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: #3b82f6;
+  transition: width 0.25s ease;
+}
+
+:global(nav a:hover) {
+  color: #ffffff;
+}
+
+:global(nav a:hover::after) {
+  width: 100%;
+}
+
+/* =====================
+   MAIN CONTAINER
+===================== */
+
+.container {
+  max-width: 1200px;
+  margin: 50px auto;
+  padding: 0 24px;
+}
+
+.container h2 {
+  font-size: 28px;
+  margin-bottom: 24px;
+}
+
+/* =====================
+   BOOKS GRID
+===================== */
+
+.books {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 28px;
+}
+
+/* =====================
+   BOOK CARD
+===================== */
+
+.book {
+  background: white;
+  border-radius: 18px;
+  padding: 18px;
+
+  display: flex;
+  flex-direction: column;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.book:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.14);
+}
+
+.book img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin-bottom: 14px;
+}
+
+.book h3 {
+  margin: 6px 0;
+  font-size: 18px;
+}
+
+.book p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* =====================
+   PRICE + BUTTON
+===================== */
+
+.price {
+  margin-top: auto;
+  font-size: 18px;
+  font-weight: 700;
+  color: #16a34a;
+}
+
+.book button {
+  margin-top: 14px;
+  padding: 12px;
+
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.book button:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.4);
+}
+
+/* =====================
+   FOOTER
+===================== */
+
+:global(footer) {
+  margin-top: 70px;
+  padding: 24px;
+  background: linear-gradient(135deg, #a9def8, #0e448a);
+  color: #fff;
+  text-align: center;
+  font-size: 14px;
+}
